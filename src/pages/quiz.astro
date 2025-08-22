@@ -1,0 +1,514 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchQuizData, validateQuizData } from '../utils/quiz-data-fetcher.js';
+
+// Fetch quiz data at build time
+let quizData;
+try {
+  quizData = await fetchQuizData();
+  validateQuizData(quizData);
+} catch (error) {
+  console.error('Failed to load quiz data:', error);
+  // This will cause the build to fail, which is intentional
+  throw error;
+}
+
+const { questions, houses } = quizData;
+---
+
+<BaseLayout title="Hogwarts House Quiz" description="Discover which Hogwarts house you belong to with this interactive personality quiz">
+  <div class="quiz-container">
+    <div id="quiz-intro" class="quiz-section active">
+      <h1>🏰 Hogwarts House Sorting Quiz</h1>
+      <p>Welcome to the digital Sorting Hat! Answer 8 personality-based questions to discover which Hogwarts house truly matches your character.</p>
+      <div class="house-preview">
+        <div class="house-card gryffindor">
+          <h3>Gryffindor</h3>
+          <p>Courage • Bravery • Determination</p>
+        </div>
+        <div class="house-card hufflepuff">
+          <h3>Hufflepuff</h3>
+          <p>Loyalty • Patience • Hard Work</p>
+        </div>
+        <div class="house-card ravenclaw">
+          <h3>Ravenclaw</h3>
+          <p>Intelligence • Wisdom • Creativity</p>
+        </div>
+        <div class="house-card slytherin">
+          <h3>Slytherin</h3>
+          <p>Ambition • Cunning • Resourcefulness</p>
+        </div>
+      </div>
+      <button id="start-quiz" class="quiz-btn primary">Begin Sorting</button>
+    </div>
+
+    <div id="quiz-questions" class="quiz-section">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+        <span class="progress-text">Question <span id="current-q">1</span> of <span id="total-q">8</span></span>
+      </div>
+      
+      <div class="question-card" id="question-container">
+        <h2 id="question-text"></h2>
+        <div class="answers" id="answers-container"></div>
+      </div>
+      
+      <div class="quiz-navigation">
+        <button id="prev-btn" class="quiz-btn secondary" disabled>Previous</button>
+        <button id="next-btn" class="quiz-btn primary" disabled>Next</button>
+      </div>
+    </div>
+
+    <div id="quiz-results" class="quiz-section">
+      <div class="results-container">
+        <h1>🎉 You have been sorted into...</h1>
+        <div class="house-result" id="house-result">
+          <div class="house-crest" id="house-crest"></div>
+          <h2 id="house-name"></h2>
+          <p id="house-description"></p>
+        </div>
+        
+        <div class="score-breakdown" id="score-breakdown">
+          <h3>Your Personality Breakdown:</h3>
+          <div class="score-bars"></div>
+        </div>
+        
+        <div class="result-actions">
+          <button id="restart-quiz" class="quiz-btn primary">Take Quiz Again</button>
+          <button id="share-result" class="quiz-btn secondary">Share Result</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .quiz-section {
+    display: none;
+  }
+
+  .quiz-section.active {
+    display: block;
+  }
+
+  .house-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+  }
+
+  .house-card {
+    padding: 20px;
+    border: 2px solid var(--foreground);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .house-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+  }
+
+  .house-card.gryffindor {
+    background: color-mix(in srgb, #740001 10%, transparent);
+  }
+
+  .house-card.hufflepuff {
+    background: color-mix(in srgb, #ffdb00 10%, transparent);
+  }
+
+  .house-card.ravenclaw {
+    background: color-mix(in srgb, #0e1a40 10%, transparent);
+  }
+
+  .house-card.slytherin {
+    background: color-mix(in srgb, #1a472a 10%, transparent);
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: color-mix(in srgb, var(--foreground) 20%, transparent);
+    margin-bottom: 30px;
+    position: relative;
+    border: 1px solid var(--foreground);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  .progress-text {
+    position: absolute;
+    top: -25px;
+    right: 0;
+    font-size: 0.9em;
+    color: var(--accent);
+  }
+
+  .question-card {
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    padding: 30px;
+    border: 1px solid var(--foreground);
+    margin-bottom: 30px;
+    min-height: 300px;
+  }
+
+  .answers {
+    margin-top: 25px;
+  }
+
+  .answer-option {
+    display: block;
+    width: 100%;
+    padding: 15px 20px;
+    margin: 10px 0;
+    background: transparent;
+    border: 2px solid var(--foreground);
+    color: var(--foreground);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+
+  .answer-option:hover {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border-color: var(--accent);
+  }
+
+  .answer-option.selected {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .quiz-btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 3px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+  }
+
+  .quiz-btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+  }
+
+  .quiz-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .quiz-btn.primary {
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  .quiz-btn.primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 85%, transparent);
+  }
+
+  .results-container {
+    text-align: center;
+  }
+
+  .house-result {
+    margin: 40px 0;
+    padding: 40px;
+    border: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .house-crest {
+    font-size: 4rem;
+    margin-bottom: 20px;
+  }
+
+  .score-breakdown {
+    margin: 30px 0;
+    text-align: left;
+  }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 0.9rem;
+  }
+
+  .score-label {
+    width: 120px;
+    font-weight: 600;
+  }
+
+  .score-fill {
+    flex: 1;
+    height: 20px;
+    background: color-mix(in srgb, var(--foreground) 20%, transparent);
+    border: 1px solid var(--foreground);
+    margin: 0 15px;
+    position: relative;
+  }
+
+  .score-value {
+    height: 100%;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+
+  .score-percentage {
+    width: 40px;
+    text-align: right;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-container {
+      padding: 15px;
+    }
+    
+    .house-preview {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    
+    .house-card {
+      padding: 15px;
+    }
+    
+    .question-card {
+      padding: 20px;
+      min-height: 250px;
+    }
+    
+    .quiz-navigation {
+      flex-direction: column;
+    }
+    
+    .result-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script define:vars={{ questions, houses }}>
+  // Quiz data loaded from external source or local fallback
+  console.log('📋 Quiz loaded with', questions.length, 'questions from source:', questions.meta?.source || 'local data');
+
+  // Quiz state
+  let currentQuestion = 0;
+  let answers = [];
+  let scores = { gryffindor: 0, hufflepuff: 0, ravenclaw: 0, slytherin: 0 };
+
+  // DOM elements
+  const quizIntro = document.getElementById('quiz-intro');
+  const quizQuestions = document.getElementById('quiz-questions');
+  const quizResults = document.getElementById('quiz-results');
+  const startBtn = document.getElementById('start-quiz');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const restartBtn = document.getElementById('restart-quiz');
+  const shareBtn = document.getElementById('share-result');
+
+  // Initialize quiz
+  function initQuiz() {
+    startBtn.addEventListener('click', startQuiz);
+    prevBtn.addEventListener('click', previousQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    restartBtn.addEventListener('click', resetQuiz);
+    shareBtn.addEventListener('click', shareResult);
+  }
+
+  function startQuiz() {
+    quizIntro.classList.remove('active');
+    quizQuestions.classList.add('active');
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const question = questions[currentQuestion];
+    document.getElementById('question-text').textContent = question.text;
+    document.getElementById('current-q').textContent = currentQuestion + 1;
+    document.getElementById('total-q').textContent = questions.length;
+    
+    const answersContainer = document.getElementById('answers-container');
+    answersContainer.innerHTML = '';
+    
+    question.answers.forEach((answer, index) => {
+      const button = document.createElement('button');
+      button.className = 'answer-option';
+      button.textContent = answer.text;
+      button.addEventListener('click', () => selectAnswer(index));
+      answersContainer.appendChild(button);
+    });
+    
+    updateProgress();
+    updateNavigation();
+    
+    // Restore previous selection if exists
+    if (answers[currentQuestion] !== undefined) {
+      const selectedBtn = answersContainer.children[answers[currentQuestion]];
+      selectedBtn.classList.add('selected');
+      nextBtn.disabled = false;
+    }
+  }
+
+  function selectAnswer(answerIndex) {
+    answers[currentQuestion] = answerIndex;
+    
+    // Update UI
+    const answerButtons = document.querySelectorAll('.answer-option');
+    answerButtons.forEach(btn => btn.classList.remove('selected'));
+    answerButtons[answerIndex].classList.add('selected');
+    
+    nextBtn.disabled = false;
+  }
+
+  function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      showQuestion();
+    } else {
+      calculateResults();
+    }
+  }
+
+  function previousQuestion() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      showQuestion();
+    }
+  }
+
+  function updateProgress() {
+    const progress = ((currentQuestion + 1) / questions.length) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+  }
+
+  function updateNavigation() {
+    prevBtn.disabled = currentQuestion === 0;
+    nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Get Results' : 'Next';
+    nextBtn.disabled = answers[currentQuestion] === undefined;
+  }
+
+  function calculateResults() {
+    // Reset scores
+    scores = { gryffindor: 0, hufflepuff: 0, ravenclaw: 0, slytherin: 0 };
+    
+    // Calculate scores based on answers
+    answers.forEach((answerIndex, questionIndex) => {
+      const question = questions[questionIndex];
+      const answer = question.answers[answerIndex];
+      
+      Object.keys(answer.points).forEach(house => {
+        scores[house] += answer.points[house];
+      });
+    });
+    
+    showResults();
+  }
+
+  function showResults() {
+    quizQuestions.classList.remove('active');
+    quizResults.classList.add('active');
+    
+    // Find the house with highest score
+    const sortedHouses = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const winningHouse = sortedHouses[0][0];
+    const house = houses[winningHouse];
+    
+    // Display results
+    document.getElementById('house-crest').textContent = house.crest;
+    document.getElementById('house-name').textContent = house.name;
+    document.getElementById('house-description').textContent = house.description;
+    
+    // Calculate percentages
+    const totalPoints = Object.values(scores).reduce((sum, score) => sum + score, 0);
+    const percentages = {};
+    Object.keys(scores).forEach(house => {
+      percentages[house] = Math.round((scores[house] / totalPoints) * 100);
+    });
+    
+    // Display score breakdown
+    const scoreContainer = document.querySelector('.score-bars');
+    scoreContainer.innerHTML = '';
+    
+    Object.entries(percentages).sort((a, b) => b[1] - a[1]).forEach(([house, percentage]) => {
+      const scoreBar = document.createElement('div');
+      scoreBar.className = 'score-bar';
+      scoreBar.innerHTML = `
+        <span class="score-label">${houses[house].name}</span>
+        <div class="score-fill">
+          <div class="score-value" style="width: ${percentage}%"></div>
+        </div>
+        <span class="score-percentage">${percentage}%</span>
+      `;
+      scoreContainer.appendChild(scoreBar);
+    });
+    
+    // Color the house result
+    const houseResult = document.getElementById('house-result');
+    houseResult.style.borderColor = house.color;
+    houseResult.style.background = `color-mix(in srgb, ${house.color} 15%, transparent)`;
+  }
+
+  function resetQuiz() {
+    currentQuestion = 0;
+    answers = [];
+    scores = { gryffindor: 0, hufflepuff: 0, ravenclaw: 0, slytherin: 0 };
+    
+    quizResults.classList.remove('active');
+    quizIntro.classList.add('active');
+  }
+
+  function shareResult() {
+    const sortedHouses = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const winningHouse = sortedHouses[0][0];
+    const house = houses[winningHouse];
+    
+    const shareText = `I just got sorted into ${house.name} ${house.crest} on the Hogwarts House Quiz! Take the quiz yourself to find your house.`;
+    
+    if (navigator.share) {
+      navigator.share({
+        title: 'Hogwarts House Quiz Result',
+        text: shareText,
+        url: window.location.href
+      });
+    } else {
+      navigator.clipboard.writeText(shareText + ' ' + window.location.href);
+      alert('Result copied to clipboard!');
+    }
+  }
+
+  // Initialize when DOM is loaded
+  document.addEventListener('DOMContentLoaded', initQuiz);
+</script>

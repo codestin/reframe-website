@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "instructions": "This is the fallback data structure. To use Google Sheets, create a sheet with these tabs and structure",
+    "lastUpdated": "2025-08-22"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "text": "You're walking alone at night and hear someone crying for help from a dark alley. What do you do?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Immediately rush to help without hesitation",
+          "points": {
+            "gryffindor": 3,
+            "hufflepuff": 1,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "b", 
+          "text": "Call for backup first, then carefully investigate",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 3,
+            "slytherin": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Try to help from a distance and get authorities involved", 
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 3,
+            "ravenclaw": 1,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "Assess if it could be a trap before deciding",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 2,
+            "slytherin": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "In a group project, what role do you naturally take?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "The leader who delegates and motivates everyone",
+          "points": {
+            "gryffindor": 3,
+            "hufflepuff": 0,
+            "ravenclaw": 0,
+            "slytherin": 2
+          }
+        },
+        {
+          "id": "b",
+          "text": "The researcher who gathers all the information",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 1,
+            "ravenclaw": 3,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "c", 
+          "text": "The mediator who ensures everyone contributes equally",
+          "points": {
+            "gryffindor": 1,
+            "hufflepuff": 3,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "The strategist who plans the most efficient approach",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 2,
+            "slytherin": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "What motivates you most in life?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Making a positive difference in the world",
+          "points": {
+            "gryffindor": 2,
+            "hufflepuff": 3,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "b",
+          "text": "Achieving personal excellence and recognition", 
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 1,
+            "slytherin": 3
+          }
+        },
+        {
+          "id": "c",
+          "text": "Understanding how the world works",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 1,
+            "ravenclaw": 3,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "Building strong relationships and community",
+          "points": {
+            "gryffindor": 1,
+            "hufflepuff": 3,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "You discover a friend has been lying to you. How do you handle it?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Confront them directly and demand the truth",
+          "points": {
+            "gryffindor": 3,
+            "hufflepuff": 0,
+            "ravenclaw": 0,
+            "slytherin": 1
+          }
+        },
+        {
+          "id": "b", 
+          "text": "Try to understand why they felt they needed to lie",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 3,
+            "ravenclaw": 1,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "c",
+          "text": "Gather more information before making any decisions",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 3,
+            "slytherin": 2
+          }
+        },
+        {
+          "id": "d",
+          "text": "Consider how to use this information to your advantage",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 0,
+            "slytherin": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "What's your ideal way to spend a weekend?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Adventure sports or trying something completely new",
+          "points": {
+            "gryffindor": 3,
+            "hufflepuff": 0,
+            "ravenclaw": 0,
+            "slytherin": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Reading a fascinating book or learning a new skill",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 1,
+            "ravenclaw": 3,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "c",
+          "text": "Volunteering for a cause you care about", 
+          "points": {
+            "gryffindor": 2,
+            "hufflepuff": 3,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "Networking events or working on personal goals",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 1,
+            "slytherin": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "When facing a difficult decision, you typically:",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Trust your gut instinct and act quickly",
+          "points": {
+            "gryffindor": 3,
+            "hufflepuff": 1,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "b",
+          "text": "Research all options thoroughly before deciding",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 3,
+            "slytherin": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Consider how it affects everyone involved",
+          "points": {
+            "gryffindor": 1,
+            "hufflepuff": 3,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "Choose the option that benefits you most", 
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 1,
+            "slytherin": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "What would you want to be remembered for?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Your brave acts and heroic deeds",
+          "points": {
+            "gryffindor": 3,
+            "hufflepuff": 0,
+            "ravenclaw": 0,
+            "slytherin": 1
+          }
+        },
+        {
+          "id": "b",
+          "text": "Your brilliant discoveries or innovations",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 3,
+            "slytherin": 1
+          }
+        },
+        {
+          "id": "c",
+          "text": "Your kindness and the lives you helped",
+          "points": {
+            "gryffindor": 2,
+            "hufflepuff": 3,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "Your success and the empire you built",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 0,
+            "slytherin": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "In a crisis situation, you would be most likely to:",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Take charge and rally others to action",
+          "points": {
+            "gryffindor": 3,
+            "hufflepuff": 0,
+            "ravenclaw": 0,
+            "slytherin": 2
+          }
+        },
+        {
+          "id": "b",
+          "text": "Analyze the situation and find the best solution",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 1,
+            "ravenclaw": 3,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "c",
+          "text": "Make sure everyone is safe and accounted for",
+          "points": {
+            "gryffindor": 1,
+            "hufflepuff": 3,
+            "ravenclaw": 0,
+            "slytherin": 0
+          }
+        },
+        {
+          "id": "d",
+          "text": "Look for opportunities in the chaos",
+          "points": {
+            "gryffindor": 0,
+            "hufflepuff": 0,
+            "ravenclaw": 1,
+            "slytherin": 3
+          }
+        }
+      ]
+    }
+  ],
+  "houses": {
+    "gryffindor": {
+      "name": "Gryffindor",
+      "crest": "🦁", 
+      "description": "You belong in Gryffindor! You are brave, daring, and chivalrous. You stand up for what's right and aren't afraid to face challenges head-on. Your courage and determination inspire others to be their best selves.",
+      "color": "#740001"
+    },
+    "hufflepuff": {
+      "name": "Hufflepuff",
+      "crest": "🦡",
+      "description": "You belong in Hufflepuff! You are loyal, patient, and hardworking. You value fairness and kindness above all else. Your dedication and empathy make you a trusted friend and valuable team member.",
+      "color": "#ffdb00"
+    },
+    "ravenclaw": {
+      "name": "Ravenclaw", 
+      "crest": "🦅",
+      "description": "You belong in Ravenclaw! You are intelligent, wise, and creative. You love learning and solving complex problems. Your analytical mind and thirst for knowledge help you see solutions others might miss.",
+      "color": "#0e1a40"
+    },
+    "slytherin": {
+      "name": "Slytherin",
+      "crest": "🐍",
+      "description": "You belong in Slytherin! You are ambitious, cunning, and resourceful. You know what you want and how to get it. Your determination and strategic thinking help you achieve your goals.",
+      "color": "#1a472a"
+    }
+  },
+  "config": {
+    "sheetUrl": "REPLACE_WITH_YOUR_GOOGLE_SHEET_URL",
+    "enableExternalData": false,
+    "fallbackToLocal": true
+  }
+}

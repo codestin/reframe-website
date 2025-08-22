@@ -1,0 +1,33 @@
+question_id,question_text,answer_id,answer_text,gryffindor_points,hufflepuff_points,ravenclaw_points,slytherin_points
+1,"You're walking alone at night and hear someone crying for help from a dark alley. What do you do?",a,"Immediately rush to help without hesitation",3,1,0,0
+1,"You're walking alone at night and hear someone crying for help from a dark alley. What do you do?",b,"Call for backup first, then carefully investigate",0,0,3,1
+1,"You're walking alone at night and hear someone crying for help from a dark alley. What do you do?",c,"Try to help from a distance and get authorities involved",0,3,1,0
+1,"You're walking alone at night and hear someone crying for help from a dark alley. What do you do?",d,"Assess if it could be a trap before deciding",0,0,2,3
+2,"In a group project, what role do you naturally take?",a,"The leader who delegates and motivates everyone",3,0,0,2
+2,"In a group project, what role do you naturally take?",b,"The researcher who gathers all the information",0,1,3,0
+2,"In a group project, what role do you naturally take?",c,"The mediator who ensures everyone contributes equally",1,3,0,0
+2,"In a group project, what role do you naturally take?",d,"The strategist who plans the most efficient approach",0,0,2,3
+3,"What motivates you most in life?",a,"Making a positive difference in the world",2,3,0,0
+3,"What motivates you most in life?",b,"Achieving personal excellence and recognition",0,0,1,3
+3,"What motivates you most in life?",c,"Understanding how the world works",0,1,3,0
+3,"What motivates you most in life?",d,"Building strong relationships and community",1,3,0,0
+4,"You discover a friend has been lying to you. How do you handle it?",a,"Confront them directly and demand the truth",3,0,0,1
+4,"You discover a friend has been lying to you. How do you handle it?",b,"Try to understand why they felt they needed to lie",0,3,1,0
+4,"You discover a friend has been lying to you. How do you handle it?",c,"Gather more information before making any decisions",0,0,3,2
+4,"You discover a friend has been lying to you. How do you handle it?",d,"Consider how to use this information to your advantage",0,0,0,3
+5,"What's your ideal way to spend a weekend?",a,"Adventure sports or trying something completely new",3,0,0,1
+5,"What's your ideal way to spend a weekend?",b,"Reading a fascinating book or learning a new skill",0,1,3,0
+5,"What's your ideal way to spend a weekend?",c,"Volunteering for a cause you care about",2,3,0,0
+5,"What's your ideal way to spend a weekend?",d,"Networking events or working on personal goals",0,0,1,3
+6,"When facing a difficult decision, you typically:",a,"Trust your gut instinct and act quickly",3,1,0,0
+6,"When facing a difficult decision, you typically:",b,"Research all options thoroughly before deciding",0,0,3,1
+6,"When facing a difficult decision, you typically:",c,"Consider how it affects everyone involved",1,3,0,0
+6,"When facing a difficult decision, you typically:",d,"Choose the option that benefits you most",0,0,1,3
+7,"What would you want to be remembered for?",a,"Your brave acts and heroic deeds",3,0,0,1
+7,"What would you want to be remembered for?",b,"Your brilliant discoveries or innovations",0,0,3,1
+7,"What would you want to be remembered for?",c,"Your kindness and the lives you helped",2,3,0,0
+7,"What would you want to be remembered for?",d,"Your success and the empire you built",0,0,0,3
+8,"In a crisis situation, you would be most likely to:",a,"Take charge and rally others to action",3,0,0,2
+8,"In a crisis situation, you would be most likely to:",b,"Analyze the situation and find the best solution",0,1,3,0
+8,"In a crisis situation, you would be most likely to:",c,"Make sure everyone is safe and accounted for",1,3,0,0
+8,"In a crisis situation, you would be most likely to:",d,"Look for opportunities in the chaos",0,0,1,3
